@@ -1,0 +1,14 @@
+/build/
+/out/
+/vcpkg_installed/
+/.vs/
+/CMakeUserPresets.json
+
+# Local writing samples, feedback, and SQLite data
+/data/
+*.sqlite3
+*.sqlite3-*
+*.sqlite
+*.sqlite-*
+*.db
+*.db-*

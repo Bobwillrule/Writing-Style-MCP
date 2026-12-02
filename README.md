@@ -2,7 +2,31 @@
 
 Writing Style MCP is a planned local-first C++ tool for drafting in your own voice in ChatGPT Desktop. It uses writing samples you choose to suggest style rules. When you ask for a draft, ChatGPT can request the rules you approved for that kind of writing and, if you allow it, a short example from your work.
 
-**Project status:** Design stage. This repository currently contains the technical design and implementation plan. The first milestone is to verify that ChatGPT Desktop Work on Windows x64 can launch the local C++ server and call it from a conversation.
+**Project status:** The Phase 1 build produces two Windows executables, `style_cli` and `style_mcp`. Both support `--version`. The next phase adds the first MCP tool. Desktop Work compatibility will be tested once that tool is packaged.
+
+## Build on Windows x64
+
+Install Visual Studio 2022 or its Build Tools with the **Desktop development with C++** workload and a Windows SDK. Have Git and CMake 3.21 or newer on your PATH. The Developer PowerShell provided by Visual Studio includes CMake when the C++ CMake tools component is installed.
+
+Set `VCPKG_ROOT` to a bootstrapped vcpkg checkout. For a new installation, run the following once in PowerShell.
+
+```powershell
+$env:VCPKG_ROOT = Join-Path $env:USERPROFILE "vcpkg"
+git clone https://github.com/microsoft/vcpkg.git "$env:VCPKG_ROOT"
+& "$env:VCPKG_ROOT\bootstrap-vcpkg.bat" -disableMetrics
+```
+
+From the project root, run these commands in a shell with `VCPKG_ROOT` set. The configure preset restores the pinned JSON dependency. A first restore needs network access or a populated vcpkg cache.
+
+```powershell
+cmake --preset windows-x64
+cmake --build --preset windows-x64
+ctest --preset windows-x64
+.\build\windows-x64\Debug\style_cli.exe --version
+.\build\windows-x64\Debug\style_mcp.exe --version
+```
+
+The last two commands print `style_cli 0.1.0` and `style_mcp 0.1.0`.
 
 ## How drafting will work
 

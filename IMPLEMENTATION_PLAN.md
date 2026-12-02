@@ -1,6 +1,6 @@
 # Writing Style MCP implementation plan
 
-This plan breaks [TECHNICAL_DESIGN.md](TECHNICAL_DESIGN.md) into phases sized for one coherent Git commit each. All phases are planned. The repository currently contains design documentation, and Desktop compatibility still requires an actual test.
+This plan breaks [TECHNICAL_DESIGN.md](TECHNICAL_DESIGN.md) into phases sized for one coherent Git commit each. Phase 1 provides the Windows build. Phase 2 is next, and Desktop compatibility will be tested in Phase 3.
 
 Implement the core phases in order. Each commit includes its feature, any schema migration it needs, focused verification, and instructions needed to use it. Keep the project buildable between commits. Suggested commit messages below describe the intended completed work. Record observed results and any remaining host limitation when completing a phase.
 
@@ -23,6 +23,8 @@ Suggested commit `build: initialize C++20 project and Windows presets`
 Create CMake targets for `style_core`, `style_cli`, and `style_mcp`, with a minimal version or help command. Add an MSVC Windows preset, a pinned vcpkg baseline, JSON dependency configuration, and CTest setup. Ignore build outputs and runtime data. Document the commands required to configure, build, and run the binaries.
 
 Complete when a clean checkout builds and both executables report their version. Verify a checkout path containing spaces. Use synthetic data throughout development.
+
+Verified on Windows x64 with MSVC 19.44 and CMake 3.31.6 in a checkout whose path contains spaces. Both version commands returned 0.1.0 and both CTest checks passed. The verification build used a local installation of upstream nlohmann/json 3.12.0. The default vcpkg restore still needs a run with network access or a populated cache.
 
 ## Phase 2 · Implement a synthetic MCP server
 
